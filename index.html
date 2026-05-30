@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guilherme Orlandini — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08090b;
+    --surface: #0f1114;
+    --surface2: #161a1f;
+    --border: #1c2128;
+    --border2: #252c36;
+    --accent: #e8c547;
+    --accent2: #4f8ef7;
+    --accent3: #e05c4b;
+    --text: #dde3ec;
+    --text-muted: #68788e;
+    --text-dim: #2e3845;
+    --ford-blue: #003da5;
+    --ford-light: #4f8ef7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* subtle grain */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.5;
+  }
+
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,9,11,0.9);
+    backdrop-filter: blur(16px);
+  }
+  nav .container { display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+    letter-spacing: -0.01em; color: var(--text); text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+  nav a { color: var(--text-muted); text-decoration: none; font-size: 0.875rem;
+    font-weight: 400; transition: color 0.2s; }
+  nav a:hover { color: var(--text); }
+  .nav-gh {
+    display: flex; align-items: center; gap: 0.4rem;
+    border: 1px solid var(--border2); border-radius: 6px;
+    padding: 0.35rem 0.9rem; font-size: 0.8rem !important;
+    color: var(--text) !important;
+    transition: border-color 0.2s !important;
+  }
+  .nav-gh:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding-top: 5rem; position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(232,197,71,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(79,142,247,0.05) 0%, transparent 60%);
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: 'DM Mono', monospace; font-size: 0.72rem;
+    letter-spacing: 0.16em; color: var(--accent); text-transform: uppercase;
+    margin-bottom: 1.8rem;
+  }
+  .hero-eyebrow::before { content: ''; width: 2rem; height: 1px; background: var(--accent); display: block; }
+  h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+    line-height: 0.92; letter-spacing: -0.03em; margin-bottom: 1.8rem;
+  }
+  h1 .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(232,197,71,0.5);
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--text-muted);
+    max-width: 500px; margin-bottom: 2.5rem; line-height: 1.75;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.5rem; border-radius: 6px;
+    font-size: 0.875rem; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; border: none; cursor: pointer; font-family: inherit;
+  }
+  .btn-primary { background: var(--accent); color: #0a0900; }
+  .btn-primary:hover { background: #f0d050; transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border2); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-achievements {
+    display: flex; gap: 0; border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; background: var(--surface);
+  }
+  .achievement {
+    flex: 1; padding: 1.2rem 1.5rem;
+    border-right: 1px solid var(--border);
+  }
+  .achievement:last-child { border-right: none; }
+  .achievement-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .achievement-title { font-size: 0.8rem; font-weight: 500; margin-bottom: 0.15rem; }
+  .achievement-sub { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
+
+  /* SECTIONS */
+  section { padding: 6rem 0; }
+  .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+  .section-num {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    color: var(--accent); letter-spacing: 0.12em;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.8rem; letter-spacing: -0.02em;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* FEATURED — WEBSONORA */
+  .featured {
+    border: 1px solid var(--border2);
+    border-radius: 14px; overflow: hidden;
+    background: var(--surface);
+    position: relative;
+  }
+  .featured-top {
+    background: linear-gradient(135deg, #001a5c 0%, #003da5 50%, #0052cc 100%);
+    padding: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .featured-top::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .featured-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+    color: white; font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; border-radius: 3px; margin-bottom: 1.5rem;
+  }
+  .featured-title-block { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; }
+  .featured-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 3.5rem; color: white; letter-spacing: -0.03em; line-height: 1;
+  }
+  .featured-trademark { font-size: 1rem; color: rgba(255,255,255,0.5); margin-bottom: 0.4rem; }
+  .featured-tagline {
+    color: rgba(255,255,255,0.75); font-size: 1rem; max-width: 560px; line-height: 1.6;
+  }
+  .featured-highlights {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.5rem;
+  }
+  .highlight-pill {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.85); font-size: 0.75rem; padding: 0.3rem 0.8rem;
+    border-radius: 20px; font-family: 'DM Mono', monospace;
+  }
+
+  .featured-body { padding: 2.5rem; }
+  .featured-body p { color: var(--text-muted); line-height: 1.75; margin-bottom: 1.5rem; }
+
+  .milestone-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+  .milestone-list li {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1rem 1.2rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; font-size: 0.875rem; line-height: 1.5;
+  }
+  .milestone-list li .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .milestone-list li strong { color: var(--text); font-weight: 500; }
+  .milestone-list li span { color: var(--text-muted); }
+
+  .flow-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.5rem 2rem;
+    font-family: 'DM Mono', monospace; font-size: 0.78rem;
+    color: var(--text-muted); line-height: 2; margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+  .flow-step { color: var(--text); }
+  .flow-arrow { color: var(--text-dim); }
+
+  /* PROJECT GRID */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.75rem; text-decoration: none;
+    color: inherit; display: flex; flex-direction: column;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .project-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-icon { font-size: 1.6rem; margin-bottom: 0.9rem; }
+  .project-name {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.05rem; margin-bottom: 0.5rem; letter-spacing: -0.01em;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; flex: 1; margin-bottom: 1.25rem; }
+  .project-footer { display: flex; align-items: center; justify-content: space-between; }
+  .project-arrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent2); letter-spacing: 0.08em; }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-family: 'DM Mono', monospace; font-size: 0.67rem; letter-spacing: 0.05em;
+    padding: 0.25rem 0.6rem; border-radius: 3px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* STACK */
+  .stack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.7rem; }
+  .tech {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.8rem 1rem; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 8px;
+    font-size: 0.85rem; font-weight: 400; transition: border-color 0.2s;
+  }
+  .tech:hover { border-color: var(--border2); }
+  .tech-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  /* CONTACT */
+  .contact-wrap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 3.5rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-wrap::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(232,197,71,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .contact-wrap h2 {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    letter-spacing: -0.02em; margin-bottom: 1rem;
+  }
+  .contact-wrap p { color: var(--text-muted); max-width: 420px; margin: 0 auto 2rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); }
+
+  footer {
+    padding: 2rem 0; text-align: center;
+    font-size: 0.78rem; color: var(--text-dim);
+    border-top: 1px solid var(--border);
+  }
+  footer span { color: var(--accent); }
+
+  /* ANIMATIONS */
+  .fade { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .fade.d1 { transition-delay: 0.1s; }
+  .fade.d2 { transition-delay: 0.2s; }
+  .fade.d3 { transition-delay: 0.3s; }
+  .fade.visible { opacity: 1; transform: translateY(0); }
+
+  @media(max-width:768px){
+    nav ul { display: none; }
+    h1 { font-size: 2.6rem; }
+    .featured-name { font-size: 2.5rem; }
+    .featured-top, .featured-body { padding: 1.75rem; }
+    .hero-achievements { flex-direction: column; }
+    .achievement { border-right: none; border-bottom: 1px solid var(--border); }
+    .achievement:last-child { border-bottom: none; }
+    .contact-wrap { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="#" class="nav-logo">G<span>.</span>Orlandini</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li>
+        <a href="https://github.com/gorlandini" target="_blank" class="nav-gh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-eyebrow">Backend Developer · Open to International Roles</div>
+    <h1>
+      <span style="display:block">Guilherme</span>
+      <span class="outline" style="display:block">Orlandini</span>
+    </h1>
+    <p class="hero-desc">
+      Java backend engineer with a track record of shipping real products —
+      from a Ford-certified automotive app demonstrated in Dublin
+      to distributed systems built on Kafka and AWS.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+      <a href="https://github.com/gorlandini" target="_blank" class="btn btn-outline">GitHub ↗</a>
+    </div>
+
+    <div class="hero-achievements fade">
+      <div class="achievement">
+        <div class="achievement-icon">🏁</div>
+        <div class="achievement-title">Ford MakeItDriveable</div>
+        <div class="achievement-sub">Global finalist — Dublin, Ireland, 2015</div>
+      </div>
+      <div class="achievement">
+        <div class="achievement-icon">🚗</div>
+        <div class="achievement-title">Ford AppLink Catalog</div>
+        <div class="achievement-sub">Officially certified for SYNC 1 &amp; SYNC 3</div>
+      </div>
+      <div class="achievement">
+        <div class="achievement-icon">®</div>
+        <div class="achievement-title">WebSonora®</div>
+        <div class="achievement-sub">Registered trademark — independent project</div>
+      </div>
+      <div class="achievement">
+        <div class="achievement-icon">☁️</div>
+        <div class="achievement-title">Cloud-native</div>
+        <div class="achievement-sub">AWS ECS Fargate + Kafka + PostgreSQL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURED -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header fade">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Featured Project</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="featured fade">
+      <div class="featured-top">
+        <div class="featured-badge">🏆 Ford MakeItDriveable Global Finalist · Dublin 2015</div>
+        <div class="featured-title-block">
+          <span class="featured-name">WebSonora</span>
+          <span class="featured-trademark">®</span>
+        </div>
+        <p class="featured-tagline">
+          Voice-enabled web radio for Ford SYNC/AppLink — listed in Ford's official AppLink catalog
+          and demonstrated live on Ford hardware in front of international judges and Ford engineers.
+        </p>
+        <div class="featured-highlights">
+          <span class="highlight-pill">Ford AppLink SDK</span>
+          <span class="highlight-pill">SYNC 1 &amp; SYNC 3</span>
+          <span class="highlight-pill">Voice Recognition</span>
+          <span class="highlight-pill">In-dash Rendering</span>
+          <span class="highlight-pill">Android · Java</span>
+          <span class="highlight-pill">Registered Trademark</span>
+        </div>
+      </div>
+
+      <div class="featured-body">
+        <p>
+          WebSonora allows drivers to search and stream web radio stations directly from the Ford SYNC
+          infotainment system — hands-free, using only voice commands and steering wheel controls.
+          Built to the Ford AppLink SDK specification, it integrates with the vehicle's voice recognition,
+          hardware button mapping, and in-dash display without the driver ever touching a phone.
+        </p>
+
+        <ul class="milestone-list">
+          <li>
+            <span class="icon">🗂️</span>
+            <div><strong>Ford AppLink Catalog</strong><br>
+            <span>Listed in Ford's official AppLink catalog for SYNC-compatible apps in Brazil — passing Ford's technical certification requirements for in-vehicle distribution.</span></div>
+          </li>
+          <li>
+            <span class="icon">✈️</span>
+            <div><strong>Ford MakeItDriveable — Dublin, Ireland, 2015</strong><br>
+            <span>Selected among global finalists for Ford's developer challenge. Demonstrated live on a full Ford SYNC hardware bench in front of Ford engineers and an international panel of judges.</span></div>
+          </li>
+          <li>
+            <span class="icon">👤</span>
+            <div><strong>Presented at the same event as Bill Ford</strong><br>
+            <span>The MakeItDriveable Challenge 2015 was keynoted by Bill Ford, Executive Chairman of Ford Motor Company — bringing together global developers building connected vehicle experiences.</span></div>
+          </li>
+          <li>
+            <span class="icon">🔓</span>
+            <div><strong>SmartDeviceLink ecosystem</strong><br>
+            <span>Ford AppLink was later open-sourced as SmartDeviceLink (SDL), now backed by Toyota, Honda, Suzuki, Subaru, and Mazda. Apps built for AppLink run across all SDL-compatible vehicles.</span></div>
+          </li>
+        </ul>
+
+        <div class="flow-box">
+          <span class="flow-step">Driver presses voice button on steering wheel</span><br>
+          <span class="flow-arrow">    │</span><br>
+          <span class="flow-arrow">    ▼</span><br>
+          <span class="flow-step">Ford SYNC voice recognition</span><br>
+          <span class="flow-arrow">    │</span><br>
+          <span class="flow-arrow">    ▼</span><br>
+          <span class="flow-step">AppLink SDK routes command to WebSonora</span><br>
+          <span class="flow-arrow">    │</span><br>
+          <span class="flow-arrow">    ▼</span><br>
+          <span class="flow-step">WebSonora searches web radio catalog</span><br>
+          <span class="flow-arrow">    │</span><br>
+          <span class="flow-arrow">    ▼</span><br>
+          <span class="flow-step">Stream plays through vehicle audio system + result on SYNC in-dash screen</span>
+        </div>
+
+        <div class="tags" style="margin-bottom:1.5rem">
+          <span class="tag">Java</span>
+          <span class="tag">Android</span>
+          <span class="tag">Ford AppLink SDK</span>
+          <span class="tag">SmartDeviceLink (SDL)</span>
+          <span class="tag">Voice Recognition</span>
+          <span class="tag">SYNC HMI</span>
+          <span class="tag">Web Radio Streaming</span>
+          <span class="tag">Automotive HMI</span>
+        </div>
+
+        <a href="https://github.com/gorlandini/websnonora_serverside" target="_blank" class="btn btn-outline">View Server-side on GitHub ↗</a>
+        &nbsp;
+        <a href="https://github.com/gorlandini/websonora_android" target="_blank" class="btn btn-outline">View Android on GitHub ↗</a>
+      </div>
+    </div>
+
+    <!-- OTHER PROJECTS -->
+    <div style="margin-top:3.5rem">
+      <div class="section-header fade">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Other Projects</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="projects-grid">
+
+        <a href="https://github.com/gorlandini" target="_blank" class="project-card fade">
+          <div class="project-icon">💰</div>
+          <div class="project-name">CatchPrice</div>
+          <p class="project-desc">
+            Distributed price monitoring platform. Monitors products across marketplaces,
+            calculates total cost including shipping by postal code (CEP), and shows monthly
+            savings ROI. Built with microservices, Kafka, and deployed on AWS ECS Fargate.
+          </p>
+          <div class="project-footer">
+            <div class="tags">
+              <span class="tag">Java 21</span>
+              <span class="tag">Kafka</span>
+              <span class="tag">AWS</span>
+              <span class="tag">React</span>
+            </div>
+            <span class="project-arrow">GitHub ↗</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/gorlandini/event-ticketing-backend" target="_blank" class="project-card fade d1">
+          <div class="project-icon">🎟️</div>
+          <div class="project-name">Event Ticketing Backend</div>
+          <p class="project-desc">
+            REST API for event ticket reservations with AI Agents integration.
+            Built with Java 17 and Spring Boot 3 following clean architecture principles.
+          </p>
+          <div class="project-footer">
+            <div class="tags">
+              <span class="tag">Java 17</span>
+              <span class="tag">Spring Boot 3</span>
+              <span class="tag">AI Agents</span>
+            </div>
+            <span class="project-arrow">GitHub ↗</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/gorlandini/co2-trajectory-analyzer" target="_blank" class="project-card fade d2">
+          <div class="project-icon">🌱</div>
+          <div class="project-name">CO2 Trajectory Analyzer</div>
+          <p class="project-desc">
+            Analyzes CO2 trajectory data with a paired frontend for data visualization.
+            Full-stack project combining backend analysis with interactive charts.
+          </p>
+          <div class="project-footer">
+            <div class="tags">
+              <span class="tag">Data Analysis</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <span class="project-arrow">GitHub ↗</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="container">
+    <div class="section-header fade">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Tech Stack</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="stack-grid fade">
+      <div class="tech"><span class="tech-dot" style="background:#f89820"></span>Java 21</div>
+      <div class="tech"><span class="tech-dot" style="background:#6db33f"></span>Spring Boot</div>
+      <div class="tech"><span class="tech-dot" style="background:#555"></span>Apache Kafka</div>
+      <div class="tech"><span class="tech-dot" style="background:#336791"></span>PostgreSQL</div>
+      <div class="tech"><span class="tech-dot" style="background:#61dafb"></span>React 18</div>
+      <div class="tech"><span class="tech-dot" style="background:#2496ed"></span>Docker</div>
+      <div class="tech"><span class="tech-dot" style="background:#ff9900"></span>AWS ECS</div>
+      <div class="tech"><span class="tech-dot" style="background:#ff9900"></span>AWS RDS</div>
+      <div class="tech"><span class="tech-dot" style="background:#2088ff"></span>GitHub Actions</div>
+      <div class="tech"><span class="tech-dot" style="background:#00e5a0"></span>Testcontainers</div>
+      <div class="tech"><span class="tech-dot" style="background:#3ddc84"></span>Android SDK</div>
+      <div class="tech"><span class="tech-dot" style="background:#003da5"></span>Ford AppLink</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap fade">
+      <h2>Open to International Roles</h2>
+      <p>
+        Backend engineer with a proven track record — from Ford-certified automotive apps
+        to cloud-native distributed systems. Looking for opportunities abroad.
+      </p>
+      <div class="contact-links">
+        <a href="https://github.com/gorlandini" target="_blank" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub Profile
+        </a>
+        <a href="https://linkedin.com/in/gorlandini" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Built by <span>Guilherme Orlandini</span> · Hosted on GitHub Pages · <a href="https://github.com/gorlandini" target="_blank" style="color:inherit;text-decoration:none">gorlandini</a></p>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
